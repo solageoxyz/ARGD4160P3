@@ -1,86 +1,148 @@
-let cols = 10;
-let rows = 10;
-let spacingX, spacingY;
+
+let countSlider;
+let sizeSlider;
+let ringSlider;
+let bgPicker;
+let mainPicker;
+let accentPicker;
+let surpriseBtn;
+let saveBtn;
 
 function setup() {
-  createCanvas(windowWidth, windowHeight);
-  rectMode(CENTER);
-  ellipseMode(CENTER);
-  calculateSpacing();
+  let canvas = createCanvas(400, 400);
+  canvas.parent('canvas-holder');
+
+  let controls = select('#controls-holder');
+
+  // 1. Sliderzz
+  createP('Orbiting Shapes (4 - 16)').parent(controls);
+  countSlider = createSlider(4, 16, 8, 1);
+  countSlider.parent(controls);
+
+  createP('Planet Size').parent(controls);
+  sizeSlider = createSlider(40, 110, 75, 1);
+  sizeSlider.parent(controls);
+
+  createP('Ring Tilt Angle').parent(controls);
+  ringSlider = createSlider(-45, 45, -20, 1);
+  ringSlider.parent(controls);
+
+  // 2. Colorzzz
+  createP('Badge Background Color').parent(controls);
+  bgPicker = createColorPicker('#1e293b');
+  bgPicker.parent(controls);
+
+  createP('Planet Color').parent(controls);
+  mainPicker = createColorPicker('#38bdf8');
+  mainPicker.parent(controls);
+
+  createP('Stars & Ring Color').parent(controls);
+  accentPicker = createColorPicker('#fbbf24');
+  accentPicker.parent(controls);
+
+  // 3. Buttons container
+  let btnGroup = createDiv();
+  btnGroup.addClass('button-group');
+  btnGroup.parent(controls);
+
+  // Surprise Me button
+  surpriseBtn = createButton('🎲 Surprise Me');
+  surpriseBtn.addClass('btn-surprise');
+  surpriseBtn.parent(btnGroup);
+  surpriseBtn.mousePressed(randomizeBadge);
+
 }
 
 function draw() {
-  background(15, 17, 26);
-  
-  let mouseFactorX = map(mouseX, 0, width, 0.5, 2.5);
-  let mouseFactorY = map(mouseY, 0, height, -0.5, 0.5);
+  background('#f4f4f0');
 
+  let numShapes = countSlider.value();
+  let planetSize = sizeSlider.value();
+  let ringTilt = ringSlider.value();
+  let bgColor = bgPicker.value();
+  let planetColor = mainPicker.value();
+  let accentColor = accentPicker.value();
 
+  translate(width / 2, height / 2);
 
+  fill(bgColor);
+  stroke(accentColor);
+  strokeWeight(8);
+  circle(0, 0, 360);
 
-  for (let i = 0; i < cols; i++) {
-    for (let j = 0; j < rows; j++) {
-      
-      let x = spacingX / 2 + i * spacingX;
-      let y = spacingY / 2 + j * spacingY;
-      
-      let index = i * rows + j;
-      let angle = frameCount * 0.02 * mouseFactorX + sin(frameCount * 0.03 + index * 0.1);
-      let scaleFactor = map(sin(frameCount * 0.04 + (i + j) * 0.3), -1, 1, 0.4, 0.95);
-      let shearVal = mouseFactorY * cos(frameCount * 0.02 + i * 0.2);
+  noFill();
+  stroke(255, 255, 255, 120);
+  strokeWeight(2);
+  circle(0, 0, 336);
 
+  for (let i = 0; i < numShapes; i++) {
+    push(); 
 
+    let angle = (TWO_PI / numShapes) * i;
+    rotate(angle);
 
+    translate(125, 0);
 
-      push();
-      
-      translate(x, y);
-      
-
-
-
-
-
-      rotate(angle);
-      
-      shearX(shearVal);
-      
-      scale(scaleFactor);
-
-      if ((i + j) % 2 === 0) {
-        // Pattern Variant A
-        stroke(100, 200, 255, 220);
-        strokeWeight(2);
-        fill(255, 100, 150, 40);
-        rect(0, 0, spacingX * 0.75, spacingY * 0.75);
-
-        noStroke();
-        fill(255, 220, 100, 180);
-        ellipse(0, 0, spacingX * 0.25, spacingY * 0.25);
-      } else {
-        // Pattern Variant B
-        stroke(255, 100, 150, 220);
-        strokeWeight(2);
-        fill(100, 200, 255, 40);
-        ellipse(0, 0, spacingX * 0.75, spacingY * 0.75);
-
-        // Inner detail
-        noStroke();
-        fill(100, 255, 180, 180);
-        rect(0, 0, spacingX * 0.25, spacingY * 0.25);
-      }
-
-      pop();
+    noStroke();
+    if (i % 2 === 0) {
+      fill(accentColor);
+      circle(0, 0, 14);
+    } else {
+      fill('#ffffff');
+      rotate(PI / 4);
+      rectMode(CENTER);
+      rect(0, 0, 11, 11);
     }
+
+    pop();
   }
+
+
+
+
+
+  push();
+  rotate(radians(ringTilt));
+
+  noFill();
+  stroke(accentColor);
+  strokeWeight(6);
+  arc(0, 0, planetSize * 2.1, planetSize * 0.65, PI, TWO_PI);
+
+  noStroke();
+  fill(planetColor);
+  circle(0, 0, planetSize);
+
+  noFill();
+  stroke(accentColor);
+  strokeWeight(6);
+  arc(0, 0, planetSize * 2.1, planetSize * 0.65, 0, PI);
+  pop();
+
+  fill('#ffffff');
+  noStroke();
+  textAlign(CENTER, CENTER);
+  textStyle(BOLD);
+
+  textSize(16);
+  text('GOOD MORNING WORLD', 0, -148);
+
+  textSize(11);
+  textStyle(NORMAL);
+  text('GET EXHILARATED ' );
 }
 
-function calculateSpacing() {
-  spacingX = width / cols;
-  spacingY = height / rows;
+function randomizeBadge() {
+  countSlider.value(floor(random(4, 17)));
+  sizeSlider.value(floor(random(45, 105)));
+  ringSlider.value(floor(random(-40, 41)));
+
+  let darkBgs = ['#1e293b', '#311042', '#064e3b', '#4c0519', '#172554'];
+  let brightPlanets = ['#38bdf8', '#f472b6', '#34d399', '#fb923c', '#a78bfa'];
+  let brightAccents = ['#fbbf24', '#fde047', '#ffffff', '#67e8f9', '#f9a8d4'];
+
+  bgPicker.value(random(darkBgs));
+  mainPicker.value(random(brightPlanets));
+  accentPicker.value(random(brightAccents));
 }
 
-function windowResized() {
-  resizeCanvas(windowWidth, windowHeight);
-  calculateSpacing();
-}
