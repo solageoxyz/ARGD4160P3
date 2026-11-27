@@ -5,112 +5,52 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #f4f4f0;
-  color: #1e293b;
+  background: #f3efe6;
+  color: #1f1d1a;
+  font-family: Georgia, serif;
+  padding: 28px 16px;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+#canvas-holder {
   display: flex;
   justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  padding: 20px;
-}
-
-.app-container {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 28px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-  max-width: 780px;
-  width: 100%;
-}
-
-header {
-  text-align: center;
   margin-bottom: 24px;
 }
 
-header h1 {
-  font-size: 1.75rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-header p {
-  color: #64748b;
-  font-size: 0.95rem;
-  margin-top: 4px;
-}
-
-.workspace {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 28px;
-  align-items: center;
-  justify-content: center;
-}
-
-#canvas-holder canvas {
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+#music-sheet {
+  background: #fdfbf7;
+  border: 1px solid #d6cfc2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+  max-width: 100%;
+  height: auto;
   display: block;
 }
 
-#controls-holder {
-  flex: 1;
-  min-width: 250px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.key-box {
+  background: #fdfbf7;
+  border: 1px solid #d6cfc2;
+  padding: 20px 24px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-#controls-holder p {
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 4px;
-  color: #334155;
+.key-box h2 {
+  font-family: Georgia, serif;
+  margin-bottom: 10px;
 }
 
-#controls-holder input[type="range"] {
-  width: 100%;
-  cursor: pointer;
+.key-box ul {
+  list-style: none;
+  line-height: 1.7;
+  margin-bottom: 16px;
 }
 
-#controls-holder input[type="color"] {
-  width: 100%;
-  height: 36px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  cursor: pointer;
-  background: none;
-}
-
-.button-group {
-  display: flex;
-  gap: 10px;
-  margin-top: 8px;
-}
-
-button {
-  flex: 1;
-  padding: 10px 14px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-button:hover {
-  opacity: 0.88;
-}
-
-.btn-surprise {
-  background-color: #f59e0b;
-  color: #ffffff;
-}
-
-.btn-save {
-  background-color: #0f172a;
-  color: #ffffff;
+.key-box img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #d6cfc2;
 }
