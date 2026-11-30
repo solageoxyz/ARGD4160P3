@@ -1,13 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Floating Bubbles</title>
-    <link rel="stylesheet" href="style.css" />
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.2/lib/p5.min.js"></script>
-  </head>
-  <body>
-    <p>Click to reset &bull; Press <strong>S</strong> to save</p>
-    <script src="sketch.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERFECT STORM</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="poster-frame" id="posterFrame">
+    <canvas id="baseCanvas" width="1340" height="2060"></canvas>
+    <canvas id="stormShaderCanvas" width="1340" height="2060"></canvas>
+    <div class="error-banner hidden" id="errorBanner">
+      <p id="errorMessage"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
