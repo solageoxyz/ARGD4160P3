@@ -3,18 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PERFECT STORM</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Code Art &hearts; Interactive Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
 </head>
 <body>
-  <div class="poster-frame" id="posterFrame">
-    <canvas id="baseCanvas" width="1340" height="2060"></canvas>
-    <canvas id="stormShaderCanvas" width="1340" height="2060"></canvas>
-    <div class="error-banner hidden" id="errorBanner">
-      <p id="errorMessage"></p>
-    </div>
-  </div>
+  <div class="container">
+    <header class="site-header">
+      <div class="header-top">
+        <span class="badge">&#10024; IRIS CHANG</span>
+      </div>
+      <h1>Code projects <span class="title-sparkle">&#10022;</span></h1>
+      <p class="subtitle">
+      </p>
+    </header>
 
-  <script src="script.js"></script>
+    <main class="project-grid">
+      <!-- Project 01 -->
+      <a href="selfportrait.html" class="card">
+        <div class="card-preview preview-portrait">
+          <span class="deco-star top-left">&#10022;</span>
+          <span class="deco-star bottom-right">&#9825;</span>
+          <div class="preview-icon">🐱</div>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <span class="index">01</span>
+            <h2>Self Portrait</h2>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 02 -->
+      <a href="data.html" class="card">
+        <div class="card-preview preview-data">
+          <span class="deco-star top-left">&#10023;</span>
+          <span class="deco-star bottom-right">&#10022;</span>
+          <div class="preview-icon">✿</div>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <span class="index">02</span>
+            <h2>Data Pattern</h2>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 03 -->
+      <a href="gen.html" class="card">
+        <div class="card-preview preview-gen">
+          <span class="deco-star top-left">&#9733;</span>
+          <span class="deco-star bottom-right">&#10022;</span>
+          <div class="preview-icon">🪐</div>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <span class="index">03</span>
+            <h2>Good Morning World</h2>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 04 -->
+      <a href="sketch.html" class="card">
+        <div class="card-preview preview-sketch">
+          <span class="deco-star top-left">&#9834;</span>
+          <span class="deco-star bottom-right">&#9835;</span>
+          <div class="preview-icon">𝄞</div>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <span class="index">04</span>
+            <h2>Music Sheet Data Viz</h2>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 05 -->
+      <a href="bubble.html" class="card">
+        <div class="card-preview preview-bubble">
+          <span class="deco-star top-left">&#10022;</span>
+          <span class="deco-star bottom-right">&#10023;</span>
+          <div class="preview-icon">🫧</div>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <span class="index">05</span>
+            <h2>Floating Bubbles</h2>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 06 -->
+      <a href="storm.html" class="card">
+        <div class="card-preview preview-storm">
+          <span class="deco-star top-left">&#10023;</span>
+          <span class="deco-star bottom-right">&#9825;</span>
+          <div class="preview-icon">🌀</div>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <span class="index">06</span>
+            <h2>Perfect Storm</h2>
+          </div>
+        </div>
+      </a>
+    </main>
+
+    <footer class="site-footer">
+      <p>Iris Chang 2026</p>
+    </footer>
+  </div>
 </body>
 </html>
